@@ -138,6 +138,7 @@ input[type="checkbox"] { width: 22px; height: 22px; min-height: 0; accent-color:
 .btn.tonal { background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
 .btn.danger { background: var(--danger); color: #fff; border-color: transparent; }
 .btn.text { background: transparent; border-color: transparent; color: var(--primary); padding: 0 10px; }
+.btn.text.danger-text { color: var(--danger); }
 .btn.small { min-height: 36px; font-size: .875rem; padding: 0 12px; }
 .btn.big { min-height: 54px; font-size: 1.05rem; padding: 0 24px; }
 .btn.block { width: 100%; }
