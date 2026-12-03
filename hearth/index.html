@@ -9,6 +9,16 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#B84A2E" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#1C1512" media="(prefers-color-scheme: dark)" />
+  <script>
+    // Apply the saved appearance before first paint (see src/ui/theme.js).
+    try {
+      var t = localStorage.getItem("hearth.theme");
+      if (t === "light" || t === "dark") {
+        document.documentElement.dataset.theme = t;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute("content", t === "dark" ? "#1C1512" : "#B84A2E"); });
+      }
+    } catch (e) {}
+  </script>
   <link rel="icon" href="icon-32.png" sizes="32x32" />
   <link rel="apple-touch-icon" href="icon-180.png" />
   <link rel="manifest" href="manifest.webmanifest" />
@@ -16,11 +26,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" />
-  <link rel="stylesheet" href="styles.css?v=a160f4d" />
+  <link rel="stylesheet" href="styles.css?v=0611b56" />
 </head>
 <body>
   <div id="app"><noscript>Hearth & Heirloom needs JavaScript.</noscript></div>
   <div id="print-root" aria-hidden="true"></div>
-  <script type="module" src="app.js?v=a160f4d"></script>
+  <script type="module" src="app.js?v=0611b56"></script>
 </body>
 </html>
