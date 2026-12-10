@@ -93,6 +93,7 @@ body.no-scroll { overflow: hidden; }
 h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.2; margin: 0; font-weight: 600; }
 h3 { font-size: 1.25rem; margin: 24px 0 8px; }
 h4.section { font-family: var(--sans); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--copper); margin: 12px 0 4px; }
+small.group-label { color: var(--copper); font-weight: 600; }
 p { margin: 0 0 8px; }
 a { color: var(--primary); }
 .muted { color: var(--muted); }
