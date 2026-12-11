@@ -399,3 +399,36 @@ label.btn input[hidden] { display: none; }
   .print-cols li { margin-bottom: 1.5mm; break-inside: avoid; }
   .print-section { list-style: none; margin-left: -5mm; font-weight: 700; color: #C47A3B; }
 }
+
+/* Kitchen loader (src/ui/loader.js): fades in over a light scrim and swallows taps. */
+.kitchen-loader { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; background: rgba(43, 30, 24, .18); animation: kl-fadeIn 250ms ease-out; }
+.kitchen-loader-card { background: #FBF6F0; border-radius: 28px; padding: 20px 28px; display: flex; flex-direction: column; align-items: center; gap: 8px; box-shadow: 0 8px 28px rgba(43, 30, 24, .18); animation: kl-setIn 250ms ease-out; }
+.kitchen-loader-card span { font-weight: 600; font-size: 14px; color: #5A1D0E; }
+.kitchen-loader-stage { width: 112px; height: 96px; display: flex; align-items: center; justify-content: center; }
+@keyframes kl-fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kl-setIn { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: none; } }
+/* Disabled buttons look disabled while work is running. */
+.btn:disabled, .icon-btn:disabled { cursor: not-allowed; }
+.sync-line { font-size: 13px; color: var(--muted, #6B574E); margin: 2px 0 0; transition: opacity .4s; }
+.sync-line.synced { color: var(--primary, #B84A2E); }
+.sync-line.failed { color: var(--error, #B3261E); }
+@media (prefers-reduced-motion: reduce) { .kitchen-loader-stage * { animation-duration: 3s !important; } }
+@keyframes kl-bitL{0%,45%{transform:translate(0,0);opacity:0}50%{opacity:1}80%{transform:translate(-10px,-12px);opacity:0}100%{opacity:0}}
+@keyframes kl-bitR{0%,45%{transform:translate(0,0);opacity:0}50%{opacity:1}80%{transform:translate(10px,-10px);opacity:0}100%{opacity:0}}
+@keyframes kl-crackL{0%,30%{transform:rotate(0)}50%,85%{transform:rotate(-35deg) translateX(-6px)}100%{transform:rotate(0)}}
+@keyframes kl-crackR{0%,30%{transform:rotate(0)}50%,85%{transform:rotate(35deg) translateX(6px)}100%{transform:rotate(0)}}
+@keyframes kl-fillGlass{0%,42%{height:2px}82%,100%{height:19px}}
+@keyframes kl-flip{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-40px) rotate(180deg)}55%{transform:translateY(-40px) rotate(200deg)}}
+@keyframes kl-hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-26px)}60%{transform:translateY(-22px)}}
+@keyframes kl-jet{0%,58%{transform:translateY(8px) scale(.3);opacity:0}64%{transform:translateY(0) scale(1);opacity:1}84%{transform:translateY(-22px) scale(1.7);opacity:0}100%{opacity:0}}
+@keyframes kl-patila{0%,12%{transform:rotate(0)}30%,72%{transform:rotate(-30deg)}90%,100%{transform:rotate(0)}}
+@keyframes kl-phulka{0%,15%{height:9px}45%,70%{height:40px}92%,100%{height:9px}}
+@keyframes kl-pound{0%{transform:translateY(-14px) rotate(-14deg)}45%{transform:translateY(4px) rotate(0)}55%{transform:translateY(4px) rotate(0)}100%{transform:translateY(-14px) rotate(-14deg)}}
+@keyframes kl-pour1{0%,30%{transform:scaleY(0)}36%,70%{transform:scaleY(1)}78%,100%{transform:scaleY(0)}}
+@keyframes kl-pour2{0%,38%{transform:scaleY(0)}44%,76%{transform:scaleY(1)}84%,100%{transform:scaleY(0)}}
+@keyframes kl-rise{0%{transform:translateY(0) scale(.5);opacity:0}20%{opacity:1}85%{transform:translateY(-34px) scale(1);opacity:1}100%{transform:translateY(-38px) scale(1.5);opacity:0}}
+@keyframes kl-sizzle{0%,100%{transform:translateY(0);opacity:0}50%{transform:translateY(-10px);opacity:1}}
+@keyframes kl-steam{0%{transform:translateY(8px) scaleX(1);opacity:0}30%{opacity:.85}100%{transform:translateY(-34px) scaleX(1.4);opacity:0}}
+@keyframes kl-whistle{0%,40%{transform:translateY(0)}44%{transform:translateY(-2px)}47%{transform:translateY(0)}50%{transform:translateY(-2px)}53%{transform:translateY(0)}60%,78%{transform:translateY(-7px) rotate(6deg)}86%,100%{transform:translateY(0)}}
+@keyframes kl-wisp{0%,40%{transform:translateY(10px);opacity:0}55%{opacity:.85}80%,100%{transform:translateY(-14px);opacity:0}}
+@keyframes kl-yolk{0%,40%{transform:translateY(0) scale(.6);opacity:0}48%{opacity:1}70%,90%{transform:translateY(40px) scale(1,.7);opacity:1}100%{transform:translateY(40px) scale(1,.7);opacity:0}}
